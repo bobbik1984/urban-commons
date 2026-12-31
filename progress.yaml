@@ -1,0 +1,26 @@
+project:
+  id: urban_commons
+  name: Urban Commons
+  status: dev
+  updated: "2026-12-31"
+  current_milestone: "BP01 · Bryant Park 单日市集推演"
+phases:
+  - name: Bryant Park 单日推演
+    tasks:
+      - {id: BP-D01, text: 对照空间与单日收支, status: done, evidence: "docs/CHANGELOG.md BP-D01"}
+      - {id: BP-D02, text: 开放面积约束与最大摊位数, status: todo}
+      - {id: BP-D03, text: 出租率与盈亏推演, status: todo}
+dashboard_metrics:
+  version: 1
+  as_of: "2026-12-31"
+  maturity:
+    implementation: "index.html + core/compare.js · BP-D01"
+  iteration:
+    scope: BP01
+    items: [BP-D01, BP-D02, BP-D03]
+  acceptance:
+    scope: BP01
+    items:
+      - {id: BP-A01, status: passed, evidence: "docs/CHANGELOG.md BP-A01"}
+      - {id: BP-A02, status: pending}
+      - {id: BP-A03, status: pending}
