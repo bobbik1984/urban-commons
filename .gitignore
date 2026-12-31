@@ -8,3 +8,14 @@ node_modules/
 dist/
 .local/
 private/
+
+# Keep Bryant Park source material and personal notes local.
+/references/bryant-park/*
+!/references/bryant-park/README.md
+
+# Local review copies. Authoritative 3D assets remain in Bob Studio.
+/scenarios/bryant-park/graybox/park.js
+/scenarios/bryant-park/graybox/district-data.js
+/scenarios/bryant-park/graybox/*.blend
+/scenarios/bryant-park/graybox/scene_manifest.json
+/scenarios/bryant-park/graybox/previews/

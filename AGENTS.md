@@ -1,6 +1,6 @@
 # Urban Commons 开发入口
 
-项目 ID 为 urban_commons，量级 Medium，指定开发机 X1C，本地主分支 main。遵循工作区共享 AGENTS.md 和项目文档统一标准 §3.8.1。协作前确认开发副本、分支和工作区。正式引擎、分发平台及远端仓库均未指定。
+项目 ID 为 urban_commons，量级 Medium，登记开发基准为 X1C，主分支 main。VPS3 可使用独立 Git 副本继续开发。遵循工作区共享 AGENTS.md 和项目文档统一标准 §3.8.1。协作前确认开发副本、分支、工作区和远端提交，避免在两台设备上同时修改同一任务。正式引擎及分发平台尚未指定。
 
 先读 [README](README.md) 和 [施工合同](docs/CURRENT_STAGE.md)。产品范围看 [FEATURES](docs/FEATURES.md)，场景和计算边界看 [ARCHITECTURE](docs/ARCHITECTURE.md)。操作流程看 [USER_GUIDE](docs/USER_GUIDE.md)。新增候选需求进入 [todo](todo.md)，交接记录进入 [CHANGELOG](docs/CHANGELOG.md)。仅据证据更新 [progress](progress.yaml) 中的稳定 ID 和引用。
 
