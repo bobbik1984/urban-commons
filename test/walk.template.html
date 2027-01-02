@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urban Commons · Bryant Park</title>
+<style>
+/* theme */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:0 clamp(16px,4vw,64px) 40px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid var(--rule)}
+strong{font:600 24px Georgia,serif;letter-spacing:-1px}
+button,select{font:inherit;font-size:14px;border-radius:24px;padding:9px 16px;background:transparent;color:var(--text);border:1px solid var(--rule);cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{background:var(--tint)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+#next{background:var(--green);color:var(--white);border:0}
+#next:hover{background:var(--text)}
+small,.tag,time{font:500 12px/1.5 ui-monospace,monospace;letter-spacing:.05em}
+.tag{color:var(--accent);display:block;margin-bottom:10px;letter-spacing:.13em}
+h1{font:normal clamp(34px,4vw,59px)/1.18 Georgia,serif;letter-spacing:-.04em;margin:0}
+h2{font:normal 26px/1.3 Georgia,serif;margin:0 0 14px}
+p,footer,small{font-size:14px;color:var(--muted);margin:6px 0 0}
+nav{margin:34px 0 25px;align-items:end}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(265px,1fr);gap:34px}
+video{display:block;width:100%;border-radius:16px;aspect-ratio:16/9;background:var(--film)}
+#chapters{display:flex;gap:6px;margin:15px 0 10px;flex-wrap:wrap}
+#chapters button{padding:6px 13px;font-size:13px}
+#chapters button[aria-pressed=true]{background:var(--tint);border-color:var(--green)}
+fieldset{margin:26px 0 0;padding:20px 0 12px;border:0;border-top:1px solid var(--rule);min-width:0}
+label{cursor:pointer;font-size:14px}
+input{accent-color:var(--green)}
+aside{padding-left:28px;border-left:1px solid var(--rule)}
+ol{padding:0;margin:0 0 20px}
+li{display:flex;align-items:baseline;gap:14px;font-size:15px;padding:5px 0}
+li:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;flex:none}
+#evening li:before{background:var(--accent)}
+time{color:var(--muted)}
+footer{margin-top:25px;padding-top:18px;border-top:1px solid var(--rule)}
+#summary{font-size:15px;color:var(--green);margin:16px 0 0}
+@media(max-width:480px){#chapters button{padding:5px 7px;font-size:12px}header small{display:none}header{padding:13px 0}}
+@media(max-width:800px){.layout{display:block}aside{margin-top:18px;border:0;border-top:1px solid var(--rule);padding:20px 0 0}nav{margin:22px 0 18px}small{font-size:11px}}
+</style>
+<main>
+<header><strong>Urban Commons</strong><div class="row"><small>BRYANT PARK　/　V11</small><button id="lang"></button></div></header>
+<nav><div><span class="tag" data-i="kicker"></span><h1 data-i="title"></h1></div>
+<div class="row"><button id="prev" aria-label="Previous">←</button><span id="counter"></span><button id="next" data-i="next"></button></div></nav>
+<div class="layout">
+<section>
+<video controls playsinline muted preload="metadata" poster="media/match.jpg" src="media/walk.mp4"></video>
+<div id="chapters"></div>
+<p data-i="clip"></p>
+<fieldset>
+<div class="row" style="margin-bottom:14px"><h2 data-i="change" style="margin:0"></h2><button id="example" data-i="example"></button></div>
+<div class="row"><label><span data-i="film"></span> <select id="schedule"><option value="regular">20:00</option><option value="early">19:00</option><option value="none" data-i="none"></option></select></label>
+<label><input type="checkbox" id="library" checked> <span data-i="available"></span></label>
+<label><input type="checkbox" id="full"> <span data-i="full"></span></label></div>
+<p id="summary" aria-live="polite"></p><p data-i="hint"></p>
+</fieldset>
+</section>
+<aside><span class="tag" data-i="captured"></span><h2 id="branch"></h2><ol id="lunch"></ol>
+<span class="tag" data-i="model"></span><ol id="evening"></ol></aside>
+</div><footer><span data-i="note"></span><small>40°45′ N　·　NEW YORK</small></footer>
+</main>
+<script>
+/* engine */
+const days=/* traces */
+const labels={
+zh:{example:"跳到第 11 天",lang:"English",kicker:"纽约 · 写字楼职员 03",title:"午休，来一局？",next:"换一天 →",film:"电影",none:"取消",available:"图书馆开放",full:"草坪满场",counter:"试验日",prev:"前一天",captured:"01　/　GODOT 午休实测",model:"02　/　后续行程推演",change:"改变今天的安排",hint:"试试第 11 天，把电影改到 19 点，或关闭图书馆。换一天会切换午休记录，影片固定为第 02 天。",clip:"第 02 天 · 跟着穿白衬衫、戴眼镜的访客。16 秒实机剪辑，分段加速。",chapters:["同事围坐","收拾起身","丢餐盒","围观","接拍"],branches:["吃完就走","停步看了会儿","接过球拍"],seek:"走进林荫道找座",eat:"在绿椅上吃午餐",drop:"丢掉空餐盒",watch:"走到桌边围观",play:"加入对打",done:"离开林荫道",office:"返回办公室",library:"走进图书馆",leaveLibrary:"离开图书馆",offWork:"下班",crossing:"路过草坪",lawn:"留下等开映",dinner:"去买晚餐",friend:"碰见朋友，聊一会儿",picnic:"在草坪上吃晚餐",movie:"看露天电影",exit:"散场",subway:"到地铁口，搭车回家",will:"这次他会留下看电影。",wont:"这次他向地铁口走去，没留下看电影。",note:"16 组午休模拟 · 后续行程按时间和偏好计算，仅用文字呈现。场地、时长和概率为试设。"},
+en:{example:"Go to day 11",lang:"中文",kicker:"NEW YORK · OFFICE WORKER 03",title:"Time for a game?",next:"Next day →",film:"Screening",none:"Cancelled",available:"Library open",full:"Lawn full",counter:"Day",prev:"Previous day",captured:"01　/　GODOT LUNCH LOG",model:"02　/　ONWARD SIMULATION",change:"Change the schedule",hint:"Try day 11 with a 7 pm film or a closed library. Switching days changes the log. The film always shows day 02.",clip:"Day 02 · Follow the white shirt and glasses. 16 seconds of gameplay, cut and sped up.",chapters:["Lunch","Packing up","Recycling","Watching","Playing"],branches:["Straight back","Stopped to watch","Picked up a paddle"],seek:"Looking for a chair",eat:"Lunch on a green chair",drop:"Discarded his bowl",watch:"Stopped to watch",play:"Joined a game",done:"Left the north walk",office:"Back at work",library:"Entered the library",leaveLibrary:"Left the library",offWork:"Finished work",crossing:"Passed the lawn",lawn:"Waited on the lawn",dinner:"Bought dinner",friend:"Chatted with a friend",picnic:"Dinner on the lawn",movie:"Outdoor movie",exit:"Left the screening",subway:"Subway home",will:"He stays for the film today.",wont:"He heads for the subway without seeing the film.",note:"16 lunch simulations · Later trips are text simulations. Placement, durations and probabilities are illustrative."}
+}
+const el=id=>document.getElementById(id),video=document.querySelector('video')
+const slot=parkYear.at(parkYear.index('2026-08-31'),1200).event
+let lang='zh',day=2
+function rows(id,list,t){
+  const items=[]
+  for(const [minute,key] of list){
+    if(!['seek','eat','drop','watch','play','done'].includes(key)&&id==='lunch')continue
+    const item=document.createElement('li'),stamp=document.createElement('time')
+    stamp.textContent=[Math.floor(minute/60),Math.floor(minute%60)].map(n=>String(n).padStart(2,'0')).join(':')
+    item.append(stamp,t[key]);items.push(item)
+  }
+  el(id).replaceChildren(...items)
+}
+function render(){
+  const t=labels[lang],trace=days[day-1]
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en'
+  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t[n.dataset.i])
+  el('lang').textContent=t.lang
+  el('prev').ariaLabel=t.prev
+  el('counter').textContent=t.counter+' '+String(day).padStart(2,'0')+' / '+days.length
+  const mode=el('schedule').value
+  const show=mode==='none'?null:mode==='early'?{...slot,show:slot.show-60,finish:slot.finish-60}:slot
+  el('full').disabled=!show
+  const {events}=outing.simulate(trace,day,{show,full:el('full').checked,library:el('library').checked})
+  rows('lunch',trace,t);rows('evening',events,t)
+  el('branch').textContent=t.branches[trace.some(e=>e[1]==='play')?2:trace.some(e=>e[1]==='watch')?1:0]
+  el('summary').textContent=events.some(e=>e[1]==='movie')?t.will:t.wont
+  el('chapters').replaceChildren(...t.chapters.map((text,i)=>{
+    const b=document.createElement('button')
+    b.textContent=text
+    b.onclick=()=>{video.currentTime=i*3;video.play().catch(()=>{})}
+    return b
+  }))
+  highlight()
+}
+function highlight(){
+  Array.from(el('chapters').children).forEach((e,i)=>e.setAttribute('aria-pressed',String(i===Math.min(4,Math.floor(video.currentTime/3)))))
+}
+video.ontimeupdate=highlight
+el('example').onclick=()=>{day=11;render()}
+el('next').onclick=()=>{day=day%days.length+1;render()}
+el('prev').onclick=()=>{day=(day+days.length-2)%days.length+1;render()}
+el('lang').onclick=()=>{lang=lang==='zh'?'en':'zh';render()}
+for(const id of ['schedule','library','full'])el(id).onchange=render
+render()
+</script>
+</html>

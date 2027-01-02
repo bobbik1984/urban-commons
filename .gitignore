@@ -19,3 +19,25 @@ private/
 /scenarios/bryant-park/graybox/*.blend
 /scenarios/bryant-park/graybox/scene_manifest.json
 /scenarios/bryant-park/graybox/previews/
+
+# Godot importer cache and private V09 runtime data.
+godot/.godot/
+godot/runtime/
+godot/export_credentials.cfg
+
+# Local Godot review images, recording and generated offline review.
+/test/media/
+/test/bryant-park.html
+/test/walk.html
+/test/city.html
+
+# Private user attachments
+/.bob_attachments/
+
+# Local packaging, signing and node state
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+/bob-node-data/

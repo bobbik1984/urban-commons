@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urban Commons · V06</title>
+<style>
+:root{
+  --bg-root:Canvas;--text-primary:CanvasText;--accent-primary:LinkText;
+  --paper:#faf8ee;--ink:#1b4139;--rust:#ac4e2a;--muted:#536860;--line:#c3cabb;
+  --sky:#e1efeb;--distance:#bdd3c8;--green:#1d6151;--leaf:#618961;--bud:#a9be6d;
+  --grass:#c5d287;--light:#f6e3ad;--earth:#dac9a5;--shade:#95aa94;--slate:#475965;
+  --wood:#b87548;--bark:#83745b;--yellow:#efb935;--red:#c44737;--blue:#477694;
+  --glass:#8bb3bb;--cloth:#e47148;--skin:#b5724c;--rail:#a79e8e;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+body{margin:0 auto;max-width:1360px;padding:24px 3.8vw}
+header,nav,.line,.switches,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:10px}
+b,small,button{font-size:13px;font-weight:650}
+b{letter-spacing:.13em}
+small{color:var(--rust)}
+nav{padding:22px 0}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;line-height:1.25}
+h1{font-size:clamp(26px,2.8vw,40px)}
+h2{font-size:26px;margin:5px 0 13px}
+button{border-radius:20px;padding:8px 15px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+button:hover,button:focus-visible{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{cursor:default;color:var(--muted)}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2vw}
+article{min-width:0}
+.scene{width:100%;display:block;overflow:hidden;background:var(--sky);border-radius:4px}
+.blind .scene{filter:grayscale(1)}
+.line{margin-top:16px}
+p{font-size:15px;color:var(--muted);min-height:4.7em}
+.actions{display:flex;gap:8px;min-height:38px;margin-top:12px}
+footer{font-size:13px;color:var(--muted);margin-top:22px;padding-top:13px;border-top:1px solid var(--line)}
+svg{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.defs{position:absolute;width:0;height:0}
+.none{stroke:none}.far{fill:var(--distance)}.wood{fill:var(--wood)}.dark{fill:var(--ink)}
+.leaf{fill:var(--leaf)}.bud{fill:var(--bud)}.green{fill:var(--green)}.sun{fill:var(--light)}
+.shadow{fill:var(--shade)}.slate{fill:var(--slate)}.cloth{fill:var(--cloth)}
+.paper{fill:var(--paper)}.glass{fill:var(--glass)}.skin{fill:var(--skin)}
+a{color:inherit}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:32px}p{min-height:auto}body{padding:15px 5vw}.switches{gap:5px}button{padding:8px 11px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid var(--accent-primary)}}
+</style>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <g id="city" class="none far">
+    <path d="M0 54h30V29h40v49h8V58h28v45h17V25h9V13h14v12h8v61h8V45h39v54h11V73h24v-8h18v35h14V33h53v23h39v108H0Z"/>
+    <path stroke="var(--sky)" stroke-width="4" stroke-dasharray="3 8" d="M40 42v96m10-96v96m10-96v96m71-93v95m10-95v95m33-79v80m11-80v80m95-93v94m12-94v94m12-94v94"/>
+  </g>
+  <g id="plane" class="none">
+    <path fill="var(--bark)" d="M-18 0Q-9-9-10-61L-47-123-7-81 2-166 6-83 48-129 9-65Q7-10 20 0Z"/>
+    <path fill="var(--earth)" d="M-8-60l10 6-6 14 5 24-9 10zm12 0 9-14-6 33-5 7z"/>
+    <path class="leaf" d="M-81-101Q-115-118-90-148Q-98-172-67-182Q-60-223-23-211Q16-247 43-206Q91-213 82-174Q124-161 99-132Q101-98 71-101Q48-73 15-98Q-16-78-35-101Q-63-79-81-101"/>
+    <path class="bud" d="M-89-151Q-99-176-67-181Q-49-226-19-210Q30-250 55-192Q80-202 88-169Q70-183 61-164Q36-181 26-155Q7-173-12-151Q-23-132-54-149Q-76-132-89-151"/>
+    <path class="green" d="M-74-118q24 11 44-6 9 19 31 11-10 25-35 13-27 17-40-18m94 8q9-19 30-10 29 3 34-20 12 37-30 46z"/>
+  </g>
+  <g id="plane-allee">
+    <use href="#city"/>
+    <path class="none" fill="var(--earth)" d="M0 137H360V260H0z"/>
+    <path class="none shadow" d="M0 148l43-2 35 5 60-4 37 18-45 9 73 9 45-16 70 3 42-20v39l-61 3-41 16-127-7-87-16-44 4zM13 220l64-11 60 13-22 8-80-2z"/>
+    <use href="#plane" transform="translate(342 143) scale(.57)"/>
+    <use href="#plane" transform="translate(236 151) scale(.7)"/>
+    <use href="#plane" transform="translate(112 160) scale(.95)"/>
+    <use href="#plane" transform="translate(12 176) scale(1.26)"/>
+    <path stroke="var(--paper)" stroke-width="5" stroke-dasharray="8 15 3 19" d="M8 163l116 22m70-21 147 15M16 211l70 7"/>
+  </g>
+  <g id="bistro" stroke="var(--green)" stroke-width="3.2">
+    <path d="M0 0l40 81M45 39L5 81M13 39l6 41M29 39l12 42"/>
+    <path class="green" d="M0 1h12l2 5H2zm5 12h12l2 5H7zm8 23h34v4H13z"/>
+    <circle cx="23" cy="60" r="2" class="sun"/>
+  </g>
+  <g id="table">
+    <ellipse cx="0" cy="2" rx="51" ry="8" class="green"/>
+    <path stroke="var(--green)" stroke-width="4" d="M0 8V64m-24 3 24-6 24 6"/>
+    <path class="paper" d="M-26-16h13l-2 17h-9zM2-8h27q-12 20-27 0"/>
+    <path d="M-21-16l-3-9m44 18 12-13"/>
+  </g>
+  <g id="rail-border">
+    <use href="#city"/>
+    <path fill="var(--rail)" class="none" d="M0 160H360V260H0z"/>
+    <path d="M0 106H360M0 143H360M15 109v52m39-52v52m39-52v52m39-52v52m39-52v52m39-52v52m39-52v52m39-52v52m39-52v52"/>
+    <path class="leaf none" d="M0 103l26 31 22-36 11 45 25-21 35 13 14-24 18 20 12-7 17 28 47-22 21-39 13 33 43-46 7 39 49-43v111H0Z"/>
+    <use href="#grass" x="40" y="172"/><use href="#grass" x="92" y="175"/>
+    <use href="#grass" x="254" y="171"/><use href="#grass" x="311" y="166"/>
+    <path stroke="var(--bark)" stroke-width="5" d="M0 165l360 10M0 178l360 9"/>
+    <path class="paper none" d="M0 185l360 10v65H0Z"/>
+    <path stroke="var(--rail)" d="M0 231l360 12M0 202l360 12M92 206l-20 27m209-22-41 28m-111-3-27 26"/>
+  </g>
+  <g id="grass" stroke="var(--green)" stroke-width="2">
+    <path d="M0 0q-8-62-30-74M0 0q-10-60-4-99M0 0q5-76 25-77M0 0q12-46 43-69M0 0q-17-40-42-40"/>
+    <path stroke="var(--wood)" stroke-width="5" d="M-29-74l-10-13m35-11 5-21m20 42 7-12m17 19 12-3"/>
+    <path stroke="var(--bud)" stroke-width="5" d="M-13-5l-22-31M5-1l24-38M-4-5l-3-54"/>
+  </g>
+  <g id="peel-up">
+    <path fill="var(--rail)" d="M0 207H38Q74 207 93 169L95 141H250L244 160H99Q82 216 41 216H0Z"/>
+    <path class="wood" d="M89 151l15-40h144l-6 40zM88 150h180l-12 10H81Z"/>
+    <path d="M102 121h141m-144 10h141m-144 10h141M113 160l-7 49m125-48-7 50" stroke-width="3"/>
+  </g>
+  <g id="pasture-tree" class="none">
+    <path fill="var(--bark)" d="M-30 0Q-9-19-15-58L-78-105-19-77-41-148 0-87 63-166 24-91 92-123 14-59Q6-12 33 0Z"/>
+    <path fill="var(--earth)" d="M-9-59L4-46-4-31 2-18-14-4zm9-13 20-14-7 22z"/>
+    <path class="leaf" d="M-123-109q-23-40 21-47 13-53 59-43 49-51 92 0 56-10 64 44 43 29 1 48Q54-77 30-115q-36 19-55-4-16 30-49 12-28 17-49-2Z"/>
+    <path class="bud" d="M-114-141q16-66 71-58 49-51 92 0 41-2 58 34-31-19-72 3-20-12-49-3-24 29-52 10z"/>
+  </g>
+  <g id="plane-pasture">
+    <circle cx="242" cy="55" r="35" class="none sun"/>
+    <path d="M0 125Q100 88 184 121T360 113V260H0Z" class="none" fill="var(--grass)"/>
+    <use href="#pasture-tree" transform="translate(60 121) scale(.42)"/>
+    <use href="#pasture-tree" transform="translate(343 140) scale(.96)"/>
+    <path class="bud none" d="M0 136Q60 102 160 153T360 127V260H0Z"/>
+    <path class="leaf none" d="M360 142q-79-17-131 20t-63 13q-23 22 85 26t109 27Z"/>
+    <path stroke="var(--leaf)" d="M21 192l3 7 6-10m40-22 4 8 3-10m-9 68 3 7 6-10m171 4 4 8 3-10m-97 4 3 6 4-9"/>
+  </g>
+  <g id="deckchair">
+    <path class="paper" d="M0 0H41l46 61-27 10Q31 74 0 0Z"/>
+    <path stroke="var(--blue)" stroke-width="5" d="M9 3q30 64 55 65M20 3q28 59 53 62M31 3q28 56 51 60"/>
+    <path stroke="var(--wood)" stroke-width="5" d="M0 1h41l73 101M0 1l72 101m-60 0 48-31 27-10-38 41m-37 0h37m23 0h42M34 48l-22 54m54-65-17 65"/>
+  </g>
+  <g id="person" stroke-width="2">
+    <path class="slate" d="M-4-6l32 2 11 42h-9L19 6H-3Q-11 4-4-6Z"/>
+    <path class="cloth" d="M-8 0l-3-29q3-12 13-7L12 0Z"/>
+    <circle cx="-5" cy="-45" r="10" class="skin"/>
+    <path class="dark" d="M-15-40q-7-16 10-16 10 0 11 10l-12-4-4 12zM30 37h9l8 5H30Z"/>
+  </g>
+  <g id="diner">
+    <use href="#person"/>
+    <path class="paper" d="M11-18h24q-13 19-24 0Z"/>
+    <path stroke="var(--skin)" stroke-width="6" d="M-1-27l4 16 16-1"/>
+    <path stroke-width="2.4" d="M22-19l-9-16"/>
+    <ellipse cx="12" cy="-36" rx="4" ry="2" class="slate"/>
+  </g>
+  <g id="reader">
+    <use href="#person"/>
+    <path class="paper" d="M15-21l9 4 12-8-3 13-11 4Z"/>
+    <path stroke="var(--skin)" stroke-width="6" d="M0-26l5 15 16-2"/>
+  </g>
+  <g id="recline">
+    <path class="slate" d="M146 176l44-6 39 44-9 3-36-34-43 4Z"/>
+    <path class="cloth" d="M139 186l-29-48q2-13 15-9l36 51z"/>
+    <circle cx="112" cy="118" r="11" class="skin"/>
+    <path class="dark" d="M103 125q-9-16 7-20l12 5-13 4v13zm116 91 9-4 11 4-19 4z"/>
+    <path class="paper" d="M153 144l15 7 13-12-2 12-12 9-14-6Z"/>
+    <path stroke="var(--skin)" stroke-width="7" d="M131 147l14 18 24-10"/>
+  </g>
+  <g id="terraces" class="none far">
+    <path d="M0 153V71h25V52h9v18h23V57h7v14h45V45h16v15h48V51h10v19h46V49h11v15h40V44h9v23h37V54h9v15h25v83Z"/>
+    <path stroke="var(--sky)" stroke-width="13" stroke-dasharray="6 10" d="M0 91H360M0 121H360"/>
+  </g>
+  <g id="road">
+    <path class="none shadow" d="M0 143H360V260H0Z"/>
+    <path stroke="var(--paper)" stroke-width="3" d="M0 164H360"/>
+    <path stroke="var(--paper)" stroke-width="3" d="M0 259H360"/>
+  </g>
+  <g id="wheel">
+    <circle r="16" class="dark"/><circle r="8" class="paper"/><circle r="3" class="slate"/>
+  </g>
+  <g id="single-deck">
+    <path class="paper" d="M20 153V83q0-9 10-9h262q14 0 16 18l6 44v17Z"/>
+    <path class="slate" d="M32 80h265l9 36H32Z"/>
+    <path class="glass" d="M35 85h213v26H35zm226 3h36l6 24h-42z"/>
+    <path fill="var(--blue)" d="M20 119h293v13H20Z"/>
+    <path class="slate" d="M105 85h32v65h-32zm146 0h30v65h-30z"/>
+    <path stroke="var(--paper)" stroke-width="2" d="M121 87v60m145-60v60M68 86v26m104-26v26m36-26v26"/>
+    <path class="paper" d="M48 73v-9h53v9m54 0 6-9h67l6 9"/>
+    <use href="#wheel" x="67" y="150"/><use href="#wheel" x="221" y="150"/>
+  </g>
+  <g id="double-deck">
+    <path fill="var(--red)" d="M32 152v-48l9-54q4-19 25-19h227q17 0 17 19v102Z"/>
+    <path class="glass" d="M47 74l4-19q1-14 15-14h224q10 0 10 12v21zM39 119l4-32h181l30-12 47 1v42Z"/>
+    <path class="slate" d="M63 87h32v63H63zm110 0h32v63h-32zm90 0h32v63h-32z"/>
+    <path stroke="var(--paper)" stroke-width="2" d="M79 89v57m109-57v57m91-57v57M91 41v32m40-32v32m40-32v32m40-32v32m40-32v32M135 87v31"/>
+    <use href="#wheel" x="123" y="151"/><use href="#wheel" x="238" y="151"/>
+  </g>
+  <g id="yellow-cab">
+    <path fill="var(--yellow)" d="M8 0v-29l23-4 33-31h62l35 32 43 8 7 24Z"/>
+    <path class="glass" d="M45-34l23-24h50l29 24Z"/>
+    <path class="paper" d="M80-64l3-11h29l5 11Z"/>
+    <path d="M92-57v50m-33-15h12m37 0h12M10-18h9m179 2h9"/>
+    <use href="#wheel" x="47"/><use href="#wheel" x="167"/>
+  </g>
+  <g id="black-cab">
+    <path class="dark" d="M6 0v-26l34-9 19-37q3-8 16-8h76q23 0 27 25l8 55Z"/>
+    <path class="glass" d="M49-39l17-33h80q18 0 19 33Z"/>
+    <path stroke="var(--paper)" d="M88-73V-7m45-66v65m-34-18h11m30 0h9"/>
+    <path fill="var(--yellow)" d="M69-80l3-10h27l4 10Z"/>
+    <use href="#wheel" x="43"/><use href="#wheel" x="146"/>
+  </g>
+  <g id="upper">
+    <path class="none far" d="M0 245V66h49V43h10v24h28v86h92V87h42V39h76v76h31V63h32v192Z"/>
+    <path stroke="var(--sky)" stroke-width="8" stroke-dasharray="4 9" d="M0 79H87M227 54H291M227 69H291"/>
+    <path class="shadow none" d="M0 217H360V260H0Z"/>
+    <path class="slate" d="M0 123H360v31H0zm80 31h26v98H80zm175 0h26v98h-26Z"/>
+    <path class="leaf none" d="M0 124V90l28 20 19-24 36 35h148l30-21 11 8 16-20 14 17 37-13 21-19v51Z"/>
+    <use href="#grass" transform="translate(316 122) scale(.52)"/>
+    <path d="M0 87H360M0 110H360M16 87v36m41-36v36m41-36v36m41-36v36m41-36v36m41-36v36m41-36v36m41-36v36m41-36v36"/>
+    <path stroke="var(--paper)" d="M0 138H360" stroke-dasharray="2 12" stroke-width="4"/>
+    <circle cx="159" cy="67" r="6" class="skin"/>
+    <path class="cloth" d="M151 97l3-23h9l3 23Z"/>
+    <path stroke-width="4" d="M156 98l-10 24m15-24 13 24"/>
+  </g>
+</defs></svg>
+<header><b>URBAN COMMONS　 /　 V06</b><button id="lang"></button></header>
+<nav><h1></h1><div class="switches"><button id="garden"></button><button id="street"></button><button id="blind"></button></div></nav>
+<main></main>
+<footer><span></span><button id="reset"></button></footer>
+<script src="bindings.js"></script>
+<script>
+'use strict'
+const labels = {
+  zh: {
+    garden:'座椅与种植',street:'街道与车辆',blind:'隐去地名和色彩',lang:'English',reset:'恢复初始状态',
+    title:'三处夏日，三种坐法',roadTitle:'向街道看一眼',hint:'概念图 · 非实测比例。车辆按同向路缘侧分行展示，具体配车待核。',quiz:'观察轮廓、地表和人物姿态。再次点击右侧开关揭晓地点。',
+    sit:'坐下',stand:'起身',hire:'模拟租用',move:'挪到桌边',back:'挪回原处',
+    'bryant-park':['纽约　/　北侧林荫道','树列把步道切成几片阴凉。挪一把绿椅到桌边，吃完午餐，后来的人会坐在你留下的位置。','纽约　/　西 42 街','右侧通行。黄色出租车看顶灯与车身比例。M42 沿 42 街行驶，图中单层巴士的车型、车门与站位待核。'],
+    'high-line':['纽约　/　铁路场段','铺地向上翻起形成长椅，旁边是旧轨和多年生草本。找一个空位坐下，留出步道给来往的人。','纽约　/　高架步道剖面','车行层在下方。上层沿铁轨散步，栏杆切过街景。未核对桥下街段，暂不放出租车和巴士。'],
+    'green-park':['伦敦　/　草坡','成熟悬铃木在草坡边缘投下树影。夏季先租躺椅，再顺着帆布后靠。布纹和支架是试画。','伦敦　/　城市车型研究','左侧通行。高顶出租车与双层巴士分别看客舱和上下层窗带。这是城市级选型，未绑定公园旁的线路。']
+  },
+  en: {
+    garden:'Seating & planting',street:'Street & traffic',blind:'Hide names & colour',lang:'中文',reset:'Reset',
+    title:'Three ways to sit in summer',roadTitle:'Look out to the street',hint:'Concept sketches · Not to scale. Both profiles show the kerb side. Local fleet assignments are unconfirmed.',quiz:'Look at form, ground and posture. Toggle the last switch to reveal the sites.',
+    sit:'Sit',stand:'Stand up',hire:'Simulate hire',move:'Move to table',back:'Move back',
+    'bryant-park':['NEW YORK　/　NORTH WALK','Rows of trees break up the light. Move a green chair to the table. The next visitor finds it where you left it.','NEW YORK　/　W 42 ST','Right-hand traffic. Look for the cab roof light. The M42 runs along 42nd Street. Body, doors and stop are provisional.'],
+    'high-line':['NEW YORK　/　RAIL YARDS','Paving rises into a bench beside rails and perennials. Take a free spot and leave the path clear.','NEW YORK　/　VIADUCT','The street is below the rail walk. No cars on the upper path. Traffic below awaits a verified street segment.'],
+    'green-park':['LONDON　/　LAWN','Mature planes shade the edge of the lawn. Hire a deckchair, then lean back. Fabric and frame are provisional.','LONDON　/　CITY STUDY','Left-hand traffic. Compare the tall cab with the two window bands of a double-decker. Neither is assigned to a park stop.']
+  }
+}
+const {places, resolve, permitted} = placeStudy
+const names = ['Bryant Park','The High Line','The Green Park']
+let lang = 'zh', street, blind, state
+function loadView() {
+  street = location.hash === '#street'
+  blind = location.hash === '#blind'
+  const sit = location.hash === '#sit'
+  state = places.map(p => ({occupied:sit, moved:sit && p.garden.seat.form === 'bistro', hired:sit && p.garden.seat.requires === 'hire'}))
+  draw()
+}
+const $ = id => document.getElementById(id)
+const use = (id,x=0,y=0,scale=1) => '<use href="#'+id+'" transform="translate('+x+' '+y+') scale('+scale+')"/>'
+function scene(p,s,seat) {
+  if(street) {
+    const ctx = {...p,segment:p.street.segment}
+    const bus = resolve(ctx,'bus'), cab = resolve(ctx,'taxi')
+    if(bus.status === 'excluded' && cab.status === 'excluded') return use('upper')
+    return use(p.street.traffic === 'right' ? 'city' : 'terraces') + use('road') +
+      (bus.form ? use(bus.form,17,1,.91) : '') + (cab.form ? use(cab.form,109,243,.79) : '')
+  }
+  const seatX = s.moved ? 92 : 65
+  const draw = {
+    bistro: () => use('bistro',seatX,134)+use('table',211,147)+
+      '<g transform="translate(312 130) scale(-1 1)">'+use('bistro')+'</g>'+(s.occupied?use('diner',seatX+26,168,1.12):''),
+    'peel-up': () => use('peel-up')+(s.occupied?use('reader',157,149,1.35):''),
+    deckchair: () => use('deckchair',87,115)+(s.occupied?use('recline'):'')
+  }
+  return use(resolve(p,'plants').form)+draw[seat.form]()
+}
+function draw() {
+  const t = labels[lang], main = document.querySelector('main')
+  const focus = document.activeElement.id
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+  document.querySelector('h1').textContent = street ? t.roadTitle : t.title
+  document.querySelector('footer span').textContent = blind ? t.quiz : t.hint
+  for(const id of ['garden','street','blind','lang','reset']) $(id).textContent = t[id]
+  for(const [id,pressed] of Object.entries({garden:!street,street,blind})) $(id).setAttribute('aria-pressed',pressed)
+  main.classList.toggle('blind',blind)
+  main.replaceChildren()
+  places.forEach((p,i)=>{
+    const s = state[i], seat = resolve(p,'seat'), text = t[p.site], index = street?2:0
+    const item = document.createElement('article')
+    const title = blind ? String.fromCharCode(65+i) : names[i]
+    item.innerHTML = '<svg class="scene" viewBox="0 0 360 260" role="img" aria-label="'+title+'">'+scene(p,s,seat)+'</svg>'+
+      '<div class="line"><small>0'+(i+1)+'　'+(blind?'':text[index])+'</small></div><h2>'+title+'</h2>'+
+      (blind?'':'<p>'+text[index+1]+'</p>')+'<div class="actions"></div>'
+    function action(key,label,fn) {
+      const b = document.createElement('button')
+      b.id = key+i
+      b.textContent = t[label]
+      b.onclick = () => {fn();draw()}
+      item.lastChild.append(b)
+    }
+    if(!street){
+      if(permitted(seat,'hire',s)) action('seat','hire',()=>s.hired=true)
+      else if(s.occupied || permitted(seat,'sit',s)) action('seat',s.occupied?'stand':'sit',()=>s.occupied=!s.occupied)
+      if(permitted(seat,'move',s)) action('move',s.moved?'back':'move',()=>s.moved=!s.moved)
+    }
+    main.append(item)
+  })
+  if(focus) $(focus)?.focus({preventScroll:true})
+}
+$('lang').onclick = () => {lang = lang==='zh'?'en':'zh';draw()}
+$('blind').onclick = () => {blind = !blind;draw()}
+$('street').onclick = () => {street = true;draw()}
+$('garden').onclick = () => {street = false;draw()}
+$('reset').onclick = () => {state = places.map(()=>({}));blind = street = false;draw()}
+window.addEventListener('hashchange',loadView)
+loadView()
+</script>
+</html>

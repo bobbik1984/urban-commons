@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Commons · V17.2</title>
+<style>
+/* theme */
+html{scrollbar-gutter:stable}::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:var(--rule);border-radius:7px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+main{width:min(1380px,94%);margin:auto;padding-bottom:40px}header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--rule)}strong{font:600 25px Georgia,serif;letter-spacing:-1px}
+h1{font:normal clamp(42px,4.75vw,72px)/1.08 Georgia,serif;margin:20px 0;letter-spacing:-.05em}
+h2{font:normal 24px/1.2 Georgia,serif;margin:12px 0}
+button,select{font:inherit;color:var(--text);cursor:pointer;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:7px 11px}
+button:hover,select:hover{background:var(--tint)}button[aria-pressed=true],#mark{background:var(--green);color:var(--white);border-color:var(--green)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+small,.tag{font:500 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,28%);gap:30px;align-items:start}
+video,img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border-radius:13px;background:var(--film)}
+[hidden]{display:none}nav{margin-top:14px;justify-content:start;gap:6px}nav button{font-size:14px}
+p,footer{color:var(--muted);font-size:14px}aside{border-left:1px solid var(--rule);padding-left:24px}
+label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+select{width:54%}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.metrics div{background:var(--tint);padding:10px 12px;border-radius:10px;font-size:13px}
+b{font:normal 27px Georgia,serif;display:block}footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:14px}
+@media(max-width:900px){section{display:block}aside{padding:15px 0 0;border:0;border-top:1px solid var(--rule)}nav button{padding:6px 8px}header{padding:12px 0}strong{font-size:20px}}
+#together,#used{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:15px}
+#together button,#used button{padding:0 0 8px;overflow:hidden;text-align:left}
+#together img,#used img{margin-bottom:7px;border-radius:0}
+#together span,#used span{padding-left:10px}
+@media(max-width:780px){#together,#used{grid-template-columns:repeat(2,1fr);gap:9px}}
+</style>
+<main>
+<header><strong>Urban Commons</strong><div class="row"><small>GODOT 4.3 / V17.2</small><button id="lang"></button></div></header>
+<div class="row"><h1>Bryant Park</h1><span class="tag" data-i="sub"></span></div>
+<section>
+<div><video id="movie" controls playsinline muted preload="metadata" src="city.mp4"></video><img hidden id="photo" alt=""><nav id="shots"></nav><p id="caption"></p></div>
+<aside>
+<small>01 / 36　·　2026.06.22</small>
+<h2 data-i="question"></h2>
+<div id="choices"></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="row"><button id="mark" data-i="mark"></button><button id="reset" data-i="reset"></button></div>
+<p id="delta"></p>
+</aside></section>
+<div class="row"><h2 data-i="same"></h2><small>2026.06.22　·　12:16 EDT</small></div>
+<div id="together"></div><p id="census"></p>
+<h2 data-i="used"></h2><div id="used"></div>
+<footer><span data-i="note"></span><small>NEW YORK　×　LONDON</small></footer>
+</main>
+<script>
+const now=/* census */
+const rows=/* trials */
+const photos=/* images */
+const i18n={
+zh:{used:"同一排绿椅，从开园到午后",total:"全园此刻共 {n} 人。",same:"同一分钟，公园的四个角落",elsewhere:"图书馆入口 {library} 人 · 旋转木马 {carousel} 人 · 草坪 {lawn} 人 · 步行 {walk} 人。人数含工作人员，取自普通日同一时刻。",people:" 人",lang:"English",sub:"全园实机 · 夏日到雪季",question:"免费座位留几把？",mark:"设为对照",reset:"重置",note:"左侧影像固定。右侧切换 36 组同日 Godot 模拟结果，金额为试算单位，未接入真实经营数据。",names:["实机剪辑","夏日","午休","秋季","雪天","电影夜","伦敦绿园","经营界面","乒乓球","北侧餐车","露台","幕布方位","草地野餐","开园","挪椅","午后"],captions:["27.5 秒 · 十一个机位的实机加速剪辑","俯瞰草坪、喷泉、树带与图书馆。","北侧林荫道的围坐布置。","落叶和冬季平台施工分别推进。","十二月的市集和冰场。","开映后，草坪上的观众围坐在各自的毯子上。","伦敦绿园的概念试验段，采用当地时间和独立设施配置。","Godot 可跟随访客、推进时间、结算及存档。","12:16 · 西北球桌的两位球友。","12:16 · 两辆餐车停在北侧铺装带。","12:16 · 图书馆前的露台。","左侧为喷泉，右侧为图书馆。幕布背靠喷泉，观众面朝左侧。","12:16 · 草坪上有人独坐，也有人带着午餐结伴野餐。","06:00 · 当天的初始布置。","12:30 · 午间访客调整椅子后坐下。","15:05 · 前一位访客离开后，绿椅保留被挪过的位置和方向。"],controls:["公共座椅","餐饮外摆","活动","天气"],sets:[["3","8","12"],["全天免费","傍晚外摆","全天外摆"],["普通日","电影夜"],["晴天","下雨"]],stats:["免费停留 · 人分","未入座","当日结余","相遇次数"],diff:"较对照 · 免费停留 {x} 人分，结余 {y}。"},
+en:{used:"The same chairs, morning to afternoon",total:"{n} people in the park. ",same:"Four corners at the same minute",elsewhere:"Library entrance {library} · Carousel {carousel} · Lawn {lawn} · Walking {walk}. Includes staff. All four views share one ordinary-day snapshot.",people:"",lang:"中文",sub:"A PARK THROUGH THE SEASONS",question:"How many free seats?",mark:"Set baseline",reset:"Reset",note:"The gallery is fixed. Compare 36 recorded Godot trials on the same day. All amounts are illustrative.",names:["Film","Summer","Lunch","Autumn","Snow","Movie night","Green Park","Operations","Table tennis","Food carts","Terrace","Screen position","Picnic","Opening","Moved chairs","Afternoon"],captions:["27.5 seconds · Eleven accelerated in-engine views.","Lawn, fountain and the edge of the library.","Clusters of chairs on the north walk.","Leaf fall and winter installation on separate schedules.","December market and ice rink.","Moviegoers gather around blankets.","An illustrative London study with its own local time and furnishings.","Follow, advance, settle and save in Godot.","12:16 · A rally at the northwest table.","12:16 · Food carts on the north walk.","12:16 · Terrace by the library.","Fountain at left, library at right. The screen faces the library and viewers face left.","12:16 · Solo lunches and picnic groups on the lawn.","06:00 · The opening layout.","12:30 · A visitor has just shifted a chair.","15:05 · Vacated chairs retain their last position and angle."],controls:["Public seats","Dining","Program","Weather"],sets:[["3","8","12"],["All free","After 17:00","All day"],["Ordinary","Movie night"],["Clear","Rain"]],stats:["Free person-min","Unseated","Net balance","Encounters"],diff:"vs. baseline · {x} free person-min, {y} net."}}
+const $=id=>document.getElementById(id)
+let lang="zh",picture=0,trial=28,base=28
+function metrics(){
+ const t=i18n[lang],r=rows[trial],b=rows[base]
+ document.querySelector("aside small").textContent=String(trial+1).padStart(2,'0')+" / 36　·　2026.06.22"
+ $("metrics").replaceChildren(...[r[4],r[5],r[7]-r[8],r[9]].map((n,i)=>{
+  const box=document.createElement("div"),num=document.createElement("b")
+  num.textContent=n;box.append(num,t.stats[i]);return box
+ }))
+ const sign=n=>n>0?"+"+n:n
+ $("delta").textContent=t.diff.replace("{x}",sign(r[4]-b[4])).replace("{y}",sign(r[7]-r[8]-b[7]+b[8]))
+}
+function render(){
+ const t=i18n[lang]
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en"
+ $("lang").textContent=t.lang
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i])
+ $("shots").replaceChildren(...t.names.map((s,i)=>{
+  const b=document.createElement("button")
+  b.textContent=s;b.setAttribute("aria-pressed",i===picture)
+  b.onclick=()=>{picture=i;render()};return b
+ }))
+ $("caption").textContent=t.captions[picture]
+ $("movie").hidden=!!picture;$("photo").hidden=!picture
+ if(picture){$("movie").pause();$("photo").src=photos[picture-1];$("photo").alt=t.captions[picture]}
+ else $("movie").poster=photos[11]
+ $("used").replaceChildren(...[[13,"06:00"],[2,"12:16"],[14,"12:30"],[15,"15:05"]].map(([i,time])=>{
+  const b=document.createElement("button"),img=new Image(),label=document.createElement("span")
+  b.setAttribute("aria-pressed",i===picture)
+  img.src=photos[i-1];img.alt=t.captions[i]
+  label.textContent=time
+  b.append(img,label)
+  b.onclick=()=>{picture=i;render();$("photo").scrollIntoView({block:"center"})}
+  return b
+ }))
+ $("census").textContent=t.total.replace("{n}",Object.values(now).reduce((a,b)=>a+b,0))+t.elsewhere.replace(/[{](\w+)[}]/g,(_,key)=>now[key]??0)
+ $("together").replaceChildren(...[[2,"chairs"],[8,"sport"],[9,"food"],[10,"cafe"]].map(([i,key])=>{
+  const b=document.createElement("button"),img=new Image(),label=document.createElement("span")
+  b.setAttribute("aria-pressed",i===picture)
+  img.src=photos[i-1];img.alt=t.captions[i]
+  label.textContent=t.names[i]+" · "+now[key]+t.people
+  b.append(img,label)
+  b.onclick=()=>{picture=i;render();$("photo").scrollIntoView({block:"center"})}
+  return b
+ }))
+ $("choices").replaceChildren(...t.controls.map((name,i)=>{
+  const l=document.createElement("label"),s=document.createElement("select")
+  t.sets[i].forEach((v,j)=>s.add(new Option(v,i===0?v:j)))
+  s.value=rows[trial][i]
+  s.onchange=()=>{const keys=rows[trial].slice(0,4);keys[i]=Number(s.value);trial=rows.findIndex(row=>keys.every((v,k)=>row[k]===v));metrics()}
+  l.append(name,s);return l
+ }))
+ metrics()
+}
+$("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";render()}
+$("mark").onclick=()=>{base=trial;metrics()}
+$("reset").onclick=()=>{trial=base=28;render()}
+render()
+</script>
+</html>

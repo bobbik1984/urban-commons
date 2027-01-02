@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urban Commons · Bryant Park</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f0;--text:#1c372b;--muted:#58685e;--rule:#d6d9cb;--green:#235940;--accent:#b65e33;--tint:#e6eddf;--white:#fffef4;--glass:#142d22da;--shade:#19241600;--dark:#13251cc7;--scrim:#20392566;--film:#294738;--split:50%;scrollbar-gutter:stable}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{cursor:pointer;font:inherit;color:inherit}button{border:none;background:none;padding:0;display:flex;align-items:center;justify-content:center}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex:none}
+main{width:min(1240px,91%);margin:auto;padding-bottom:36px}
+header,.line,.heading,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:78px;border-bottom:1px solid var(--rule)}
+.brand{font:600 23px/1 Georgia,serif;letter-spacing:-.8px;gap:10px}
+.brand svg{height:41px;width:37px;color:var(--green);stroke-width:1.95}
+.version,.small,.time,.label{font:500 12px/1.4 ui-monospace,monospace;letter-spacing:1px}
+.version{color:var(--muted);margin-right:9px}
+#lang{border:1px solid var(--rule);padding:6px 13px;border-radius:22px;font-size:13px;gap:7px}
+#lang svg{width:16px}
+.heading{margin:33px 0 24px;align-items:flex-end}
+h1{font:normal clamp(44px,5vw,76px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:2px;display:flex;align-items:center;gap:9px;margin-bottom:9px;font-weight:600;text-transform:uppercase}
+.kicker svg{width:16px}
+.date{text-align:right;font-size:14px;color:var(--muted);padding-bottom:3px}
+.date .line{margin-bottom:4px;justify-content:end;font-size:18px;color:var(--text);font-weight:500}
+.date svg{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;align-items:start;gap:32px}
+#screen{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--film);color:var(--white);isolation:isolate}
+#screen:fullscreen{border-radius:0;display:grid;place-items:center;height:100%;width:100%}
+#frame{width:100%;position:relative;aspect-ratio:16/9;overflow:hidden}
+#screen:fullscreen #frame{width:min(100vw,177.7778vh)}
+video,#old,#still,#slide{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;margin:0}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#slide{opacity:0;cursor:ew-resize;z-index:2}
+#frame:has(#slide:focus-visible){outline:3px solid var(--accent);outline-offset:-4px}
+#handle{position:absolute;top:0;height:100%;border-left:2px solid var(--white);left:var(--split);pointer-events:none}
+#handle span{position:absolute;top:50%;transform:translate(-52%,-50%);border-radius:50%;background:var(--white);color:var(--green);width:40px;height:40px;display:grid;place-items:center}
+.label{position:absolute;top:16px;left:16px;display:flex;gap:7px;align-items:center;padding:6px 11px;border-radius:6px;background:var(--glass);pointer-events:none}
+#after{left:auto;right:16px}
+#controls{position:absolute;bottom:0;left:0;right:0;display:flex;gap:14px;padding:37px 17px 12px;align-items:center;background:linear-gradient(var(--shade),var(--dark));pointer-events:none;z-index:3}
+#controls>*{pointer-events:auto}
+#controls button{height:40px;min-width:36px}
+#controls button:hover{transform:scale(1.08)}
+#scrub{flex:auto;min-width:30px;height:5px;accent-color:var(--white);margin:0}
+#full{margin-left:auto}
+.caption{display:flex;gap:13px;align-items:baseline;padding:17px 0 7px}
+.caption h2{font-size:21px;line-height:1.4;letter-spacing:.02em;margin:0;font-weight:600}
+#description{margin:0;color:var(--muted);font-size:15px;max-width:64ch}
+#number{color:var(--accent)}
+aside h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 13px}
+#scenes{display:grid;gap:9px}
+.scene{justify-content:start;text-align:left;gap:12px;padding:9px;border:1px solid var(--rule);border-radius:12px;transition:background .18s}
+.scene:hover,#lang:hover,#compare:hover,#shadows:hover{background:var(--tint)}
+.scene[aria-pressed=true]{background:var(--tint);border-color:var(--green)}
+.thumb{position:relative;display:block;width:92px;height:66px;flex:none;border-radius:7px;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb svg{position:absolute;bottom:5px;left:6px;color:var(--white);background:var(--glass);padding:5px;border-radius:50%;width:23px;height:23px}
+.scene b{display:block;font-size:15px;font-weight:550;line-height:1.3}
+.scene .small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+#compare,#shadows{width:100%;border-radius:9px;gap:10px;min-height:46px;font-weight:550;font-size:14px;margin-top:15px;color:var(--green);border:1px solid var(--green)}
+#compare[aria-pressed=true],#shadows[aria-pressed=true]{background:var(--green);color:var(--white)}
+footer{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:1020px){
+.layout{grid-template-columns:1fr;gap:20px}aside h2{display:none}#scenes{grid-template-columns:repeat(4,1fr)}
+.scene{flex-direction:column;align-items:stretch;gap:6px}.thumb{width:100%;height:auto;aspect-ratio:16/9}
+.scene b{font-size:14px}.heading{margin:24px 0}#compare,#shadows{margin-top:12px}}
+@media(max-width:620px){
+main{width:94%}header{height:64px}.brand{font-size:20px}.brand svg{height:33px;width:28px}.version{display:none}
+.heading{align-items:start;flex-direction:column;gap:12px;margin:21px 0 14px}.date{display:flex;gap:12px;align-items:center;font-size:12px}
+.date .line{gap:6px;font-size:14px;margin:0}.kicker{font-size:11px;margin-bottom:5px}
+#screen{border-radius:10px}.label{top:9px;left:9px;font-size:10px;padding:4px 7px}
+#after{right:9px}#controls{gap:6px;padding:20px 8px 2px}.time{font-size:10px;letter-spacing:0}
+.caption{padding-top:12px}.caption h2{font-size:18px}#description{font-size:14px}
+#scenes{grid-template-columns:repeat(2,1fr);gap:7px}.scene{flex-direction:row;align-items:center;padding:5px;gap:7px}
+.thumb{width:40%;aspect-ratio:1.1}.scene b{font-size:12px}.scene .small{font-size:10px;letter-spacing:0}
+footer{gap:5px;font-size:11px}.small{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand line"><svg viewBox="0 0 36 40"><path d="M8 6l3 16m15-16-3 16M7 6q11-3 20 0l-.5 4q-9-3-19 0ZM8.5 13q10-3 17 0l-.5 3q-8-2-16 0ZM10 21h14l6 4H5Zm0 1L5 36m19-14 6 14M7 30h21M6 25l8 10m15-10-8 10"/></svg>Urban Commons</div>
+<div class="line"><span class="version">GODOT 4.3　/　V09.2</span><button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span></span></button></div>
+</header>
+<div class="heading">
+<div><div class="kicker"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="place"></span></div><h1>Bryant Park</h1></div>
+<div class="date"><div class="line"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span data-t="noon"></span></div><span data-t="date"></span></div>
+</div>
+<div class="layout">
+<section>
+<div id="screen"><div id="frame">
+<video id="film" playsinline muted preload="metadata"></video>
+<img id="still" alt="" hidden><img id="old" alt="" hidden>
+<div id="handle" hidden><span><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+<input type="range" id="slide" min="0" max="100" value="50" hidden>
+<div class="label" id="badge"></div><div id="after" class="label" hidden>V09.2</div>
+<div id="controls">
+<button id="play"><svg viewBox="0 0 24 24"><path id="glyph" fill="currentColor" stroke="none"/></svg></button>
+<span id="time" class="time"></span>
+<input type="range" id="scrub" min="0" max="12" step="0.01" value="0">
+<button id="full"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</div>
+</div></div>
+<div aria-live="polite"><div class="caption"><span class="small" id="number"></span><h2 id="title"></h2></div>
+<p id="description"></p></div>
+</section>
+<aside><h2 data-t="select"></h2><div id="scenes"></div>
+<button id="shadows" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 22v-9l-3-3m3 5 4-4M8 18a6 6 0 0 1-3-11 7 7 0 0 1 14 0 6 6 0 0 1-3 11"/></svg><span></span></button>
+<button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5M3 16l5-5m8 3 2-2 3 3"/></svg><span></span></button></aside>
+</div>
+<footer><span data-t="note"></span><span class="small">1280 × 720　·　GODOT 4.3　·　V09.2</span></footer>
+</main>
+<script>
+'use strict'
+const assets={clip:"media/lunch.mp4",cover:"media/carry.jpg",current:["media/view0.jpg","media/view1.jpg","media/view2.jpg"],clear:["media/clear0.jpg","media/clear1.jpg","media/clear2.jpg"],previous:["media/old0.jpg","media/old1.jpg","media/old2.jpg"]}
+const texts={
+ zh:{
+  place:"纽约 · 曼哈顿",noon:"北侧林荫道的午休",date:"2026 年 6 月 22 日 · 周一",select:"镜头选择",
+  note:"Godot 实机录制 · 纽约当地时间 · 行为与摆位为模拟",
+  titles:["从搬椅到围坐","三个人的午餐","悬铃木下","一张小圆桌"],
+  short:["午休片段","围坐近景","林荫道","桌椅细节"],
+  descriptions:["留意白衬衫的上班族。他用左手托住午餐，右手提起绿椅。两位同事带着椅子从两侧走来。","三把椅子围成一圈。有人刚舀起一口，有人抬头望向同事。","从林荫道上方看树干的斑纹、树下的花丛，以及穿过枝叶落在铺装上的光。","咖啡和摊开的书留在桌上。三把折椅略微错开，椅腿的影子落在方砖接缝旁。"],
+  off:"关闭树影",on:"开启树影",shadows:"对照树影开关",shadowHint:"拖动分界线，左侧关闭树影，右侧开启。人物、桌椅和楼体仍然投影。",compare:"对照 V09.1 与 V09.2",close:"退出对照",hint:"拖动分界线，左边是 V09.1，右边是 V09.2。",play:"播放",pause:"暂停",pos:"播放进度",full:"切换全屏",other:"English",movie:"实机录屏",photo:"实机截图",error:"当前浏览器无法播放视频，可切换到实机截图。"
+ },
+ en:{
+  place:"Manhattan · New York",noon:"Lunch on the north walk",date:"Monday, June 22, 2026",select:"Views",
+  note:"Captured in Godot · New York local time · Simulated visits and seating",
+  titles:["Pull up a chair","Lunch for three","Under the plane trees","A café table"],
+  short:["Lunch break","At eye level","North walk","Table detail"],
+  descriptions:["Watch the visitor in white balance lunch in one hand and lift a chair with the other. Two colleagues bring their chairs over.","Three chairs form a loose circle. One visitor takes a bite while another looks up at a colleague.","Look for mottled bark, flowers at the base of each tree and patches of light between the branches.","A book lies open beside a coffee. The chairs face the table at slightly different angles."],
+  off:"Trees off",on:"Trees on",shadows:"Compare tree shadows",shadowHint:"Drag to compare tree shadows off (left) and on (right). People, furniture and buildings still cast shadows.",compare:"Compare V09.1 and V09.2",close:"Close comparison",hint:"Drag the divider. V09.1 is on the left and V09.2 on the right.",play:"Play",pause:"Pause",pos:"Playback position",full:"Toggle fullscreen",other:"中文",movie:"Recording",photo:"Still",error:"Video playback unavailable in this browser. Select a still to continue."
+ }
+}
+let language='zh',index=0,comparing='',previous=0
+const $=id=>document.getElementById(id)
+const film=$('film'),slide=$('slide'),scrub=$('scrub')
+const words=()=>texts[language]
+const pad=n=>String(n).padStart(2,'0')
+const clock=t=>'0:'+pad(Math.floor(t))
+function updatePlay(){
+  $('glyph').setAttribute('d',film.paused?'M5 3L21 12L5 21Z':'M5 3h5v18H5zM14 3h5v18h-5z')
+  $('play').ariaLabel=film.paused?words().play:words().pause
+  $('time').textContent=clock(film.currentTime)+' / '+clock(film.duration||12)
+  scrub.value=film.currentTime
+}
+async function toggle(){
+  if(index!==0)return
+  if(film.paused){
+    try{await film.play()}catch(e){if(e.name!=='AbortError')$('description').textContent=words().error}
+  }else film.pause()
+}
+function labels(){
+  const t=words()
+  document.documentElement.lang=language==='zh'?'zh-CN':'en'
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t[n.dataset.t])
+  $('lang').lastElementChild.textContent=t.other
+  $('title').textContent=t.titles[index]
+  $('description').textContent=comparing==='clear'?t.shadowHint:comparing?t.hint:t.descriptions[index]
+  $('number').textContent=pad(index+1)+' / 04'
+  $('badge').textContent=comparing==='clear'?t.off:comparing?'V09.1':index===0?t.movie+'  ·  24 FPS':t.photo+'  ·  12:15'
+  $('after').textContent=comparing==='clear'?t.on:'V09.2'
+  for(const [id,key] of [['shadows','clear'],['compare','previous']]){
+    $(id).lastElementChild.textContent=comparing===key?t.close:t[id]
+    $(id).setAttribute('aria-pressed',comparing===key)
+  }
+  $('still').alt=t.titles[index]
+  $('old').alt=(comparing==='clear'?t.off:'V09.1')+' · '+t.titles[index]
+  film.ariaLabel=t.titles[0]
+  slide.ariaLabel=comparing==='clear'?t.shadowHint:t.hint
+  scrub.ariaLabel=t.pos
+  $('full').ariaLabel=t.full
+  Array.from($('scenes').children).forEach((node,i)=>{
+    node.setAttribute('aria-pressed',i===index)
+    node.querySelector('b').textContent=t.short[i]
+  })
+  updatePlay()
+}
+function view(n){
+  index=n
+  if(n!==0)film.pause()
+  for(const el of [film,$('play'),scrub,$('time')])el.hidden=n!==0
+  $('still').hidden=n===0
+  if(n!==0)$('still').src=assets.current[n-1]
+  if(comparing)$('old').src=assets[comparing][n-1]
+  for(const id of ['old','handle','slide','after'])$(id).hidden=!comparing
+  labels()
+}
+function compare(mode){
+  if(!comparing)previous=index
+  comparing=mode===comparing?'':mode
+  view(comparing?Math.max(index,1):previous)
+}
+film.src=assets.clip
+film.poster=assets.current[0]
+for(const type of ['play','pause','ended','timeupdate','loadedmetadata'])film.addEventListener(type,updatePlay)
+for(const [i,img] of [assets.cover,...assets.current].entries()){
+  const b=document.createElement('button')
+  b.className='scene'
+  b.innerHTML='<span class="thumb"><img alt="">'+(!i?'<svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z" fill="currentColor"/></svg>':'')+'</span><span><span class="small">'+pad(i+1)+'　/　'+(i?'12:15':'00:12')+'</span><b></b></span>'
+  b.querySelector('img').src=img
+  b.onclick=()=>{
+    if(i===0){comparing='';view(0);toggle()}
+    else{previous=i;view(i)}
+  }
+  $('scenes').appendChild(b)
+}
+$('play').onclick=film.onclick=toggle
+$('compare').onclick=()=>compare('previous')
+$('shadows').onclick=()=>compare('clear')
+$('lang').onclick=()=>{language=language==='zh'?'en':'zh';labels()}
+scrub.oninput=()=>{if(film.readyState)film.currentTime=Number(scrub.value)}
+slide.oninput=()=>$('frame').style.setProperty('--split',slide.value+'%')
+$('full').hidden=!document.fullscreenEnabled
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('screen').requestFullscreen()
+document.onkeydown=e=>{
+  if(e.key==='Escape'&&comparing)compare('')
+  if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}
+}
+view(0)
+</script>
+</body>
+</html>

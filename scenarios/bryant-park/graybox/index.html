@@ -8,23 +8,43 @@
 <canvas id="world" tabindex="0" aria-label="Bryant Park 3D"></canvas>
 <header class="hud">
   <div class="brand"><div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12 20 4l15 8v16l-15 8-15-8zM5 12l15 8 15-8M20 20v16M12 8l16 8v16"/></svg></div>
-  <div><small>URBAN COMMONS &nbsp; / &nbsp; 04</small><h1>Bryant Park</h1></div></div>
-  <div id="season" class="strip"><button data-i="summer" id="summer"></button><button data-i="winter" id="winter"></button></div>
+  <div><small>URBAN COMMONS &nbsp; / &nbsp; 08</small><h1>Bryant Park</h1></div></div>
+  <div id="season" class="strip"><button data-i="summer" id="summer"></button><button data-i="annual" id="annual"></button><button data-i="winter" id="winter"></button></div>
   <div class="row"><button id="lang">EN</button><button id="hide" data-i="hide"></button></div>
 </header>
 <select class="hud" id="district" aria-label="街区机位" hidden>
   <option value="" disabled selected data-i="neighborhood"></option>
+  <option value="Lunch" data-i="Lunch"></option>
+  <option value="NorthMeal" data-i="NorthMeal"></option>
+  <option value="Cafe" data-i="Cafe"></option>
+  <option value="Planes" data-i="Planes"></option>
   <option value="Lawn" data-i="Lawn"></option>
+  <option value="flow" data-i="flow"></option>
+  <option value="promenade" data-i="promenade"></option>
+  <option value="glide" data-i="glide"></option>
+  <option value="tree" data-i="tree"></option>
+  <option value="event" data-i="event"></option>
+  <option value="ice" data-i="ice"></option>
   <option value="Midtown" data-i="Midtown"></option>
   <option value="South" data-i="South"></option>
   <option value="North" data-i="North"></option>
   <option value="Sixth" data-i="Sixth"></option>
   <option value="Fifth" data-i="Fifth"></option>
 </select>
+<section id="almanac" class="hud strip" hidden>
+  <div><input type="date" id="localDate" min="2026-06-01" max="2027-05-31"><select id="scenes"></select></div>
+  <div><button id="cycle"></button><input type="range" min="0" max="364" id="dates"></div>
+  <output id="phases"></output>
+</section>
 <div class="corner hud">
   <button id="restore" data-i="restore"></button>
   <details id="panel"><summary data-i="layers"></summary>
+    <div id="calendar">
+      <label for="day" data-i="date"></label>
+      <input id="day" type="date" min="2026-06-01" max="2026-08-31">
+    </div>
     <div id="layers"></div>
+    <p id="solar"></p>
     <p id="hint"></p>
   </details>
 </div>
@@ -32,19 +52,19 @@
   <section class="nav" id="playbar">
     <div class="strip" id="timeline">
       <button id="play"></button><output id="hour" for="scrub"></output>
-      <input type="range" min="900" max="1290" step="1" value="900" id="scrub">
+      <input type="range" min="675" max="1290" step="1" value="675" id="scrub">
       <button id="speed"></button><button id="again" data-i="night" hidden></button>
     </div>
     <button class="strip" id="lens"></button>
   </section>
   <section class="nav">
     <div class="strip" id="preset"><button id="Operations" data-i="Operations"></button><button id="Grove" data-i="Grove"></button><button id="Terrace" data-i="Terrace"></button><button id="Market" data-i="Market"></button><button id="Aerial" data-i="Aerial"></button><button id="Plan" data-i="Plan"></button></div>
-    <div class="strip zoom"><button id="out">−</button><button id="home">⌖</button><button id="in">+</button></div>
+    <div class="strip zoom"><button id="out">−</button><button id="home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 0v6m0 8v6M0 10h6m8 0h6"/></svg></button><button id="in">+</button></div>
   </section>
   <div class="foot"><span id="scale"></span><span data-i="controls"></span><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · ODbL &nbsp; / &nbsp; NYC OTI · MTA</span></div>
 </div>
 <button id="reveal" hidden>◫</button>
 <div id="notice" role="status">Bryant Park …</div>
 <script src="park.js"></script><script src="district-data.js"></script>
-<script src="district.js"></script><script src="life.js"></script><script src="summer.js"></script><script src="viewer.js"></script>
+<script src="district.js"></script><script src="solar.js"></script><script src="lunch.js"></script><script src="motion.js"></script><script src="life.js"></script><script src="north.js"></script><script src="year.js"></script><script src="festival.js"></script><script src="summer.js"></script><script src="playback.js"></script><script src="viewer.js"></script>
 </body></html>

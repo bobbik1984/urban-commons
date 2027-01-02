@@ -1,0 +1,24 @@
+{
+  "zh":{
+    "edition":"纽约   /   V18 安卓测试版",
+    "pitch":"在纽约布莱恩特公园度过一个午后。跟随一位午休的上班族，看看他在哪儿坐下，或亲手安排一场夏夜电影。",
+    "download":"下载 Android 测试版","scan":"用安卓手机扫码打开本页",
+    "lunch":"林下午餐","movie":"露天电影","bank":"中银大楼","vans":"餐车","bikes":"骑行","park":"夏日全景","follow":"跟随访客","op":"公园经营","capture":"Godot 实机画面",
+    "install":"安装后横屏打开","instructions":"用手机浏览器下载 APK 并打开。若系统提示，请核对来源，仅为此次安装临时授权。游戏可离线运行，无需登录。",
+    "controls":"跟着一个人逛公园","gestures":"单指拖动画面，双指旋转或缩放。在视角菜单选「中国银行大楼」「42 街餐车」或「40 街骑行」。点选人物查看身份和下一站。点「沉浸」隐藏界面，轻触画面即可恢复。",
+    "trial":"从午间走到电影夜","plan":"六月晴天的 12:16，去「北侧林下」找正在午休的上班族。点「观景」和「季节场景」，选八月电影夜，拖到 20:30 看草坪。点「返回经营」回到原来的时刻。",
+    "requirements":"适用设备为支持 Vulkan 的 64 位 ARM 安卓手机。可从 0.18.2 直接覆盖安装，建议先保存进度。真机兼容性仍待验证。原生库按 4 KB 对齐，16 KB 内存页设备可能无法启动。",
+    "verify":"查看版本与文件校验值","key":"签名证书 SHA-256","license":"引擎及开源许可"
+  },
+  "en":{
+    "edition":"New York   /   V18 Android playtest",
+    "pitch":"Spend an afternoon in Bryant Park. Follow an office worker looking for a lunch spot, or plan a summer film night on the lawn.",
+    "download":"Download Android APK","scan":"Scan to open this page on Android",
+    "lunch":"Lunch in the shade","movie":"Film night","bank":"7 Bryant","vans":"Food trucks","bikes":"Cycling","park":"Summer","follow":"Follow a visitor","op":"Operations","capture":"Godot gameplay",
+    "install":"Play in landscape","instructions":"Download and open the APK on your phone. If prompted, check the source and grant installation access only for this install. Play offline without an account.",
+    "controls":"Follow a visitor","gestures":"Drag to pan, twist to rotate or pinch to zoom. Try the 7 Bryant Park, Food trucks and 40th St bikes views. Tap a visitor to see their role and next stop. Choose Hide UI for a clear view. Tap again to restore controls.",
+    "trial":"From lunch to film night","plan":"On a sunny June day, look under the trees at 12:16. Choose Explore and then Season scenes. Pick August and set the time to 20:30 for the film. Leave Explore to resume your earlier day.",
+    "requirements":"For ARM64 Android phones with Vulkan. Save before updating from 0.18.2. Physical device testing is pending. Native libraries use 4 KB alignment. Devices with 16 KB memory pages may not launch it.",
+    "verify":"Version and file verification","key":"Signing certificate SHA-256","license":"Engine and open source notices"
+  }
+}

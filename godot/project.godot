@@ -1,0 +1,28 @@
+; Urban Commons · V18 Android field test
+config_version=5
+
+[application]
+config/name="Urban Commons"
+config/version="0.18.3"
+config/icon="res://city/commons.svg"
+run/main_scene="res://city/main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+
+[display]
+window/handheld/orientation=0
+window/stretch/aspect.android="expand"
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+textures/vram_compression/import_etc2_astc=true
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+
+[input_devices]
+pointing/emulate_mouse_from_touch=true
